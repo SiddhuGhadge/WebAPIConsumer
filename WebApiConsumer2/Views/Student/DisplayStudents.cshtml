@@ -1,0 +1,41 @@
+﻿@model IEnumerable<WebApiConsumer2.Models.Student>
+@{
+    ViewBag.Title = "DisplayStudents";
+}
+
+<h2 style="text-align:center;background-color:powderblue;color:darkmagenta">DisplayStudents</h2>
+@Html.ActionLink("Add New Student", "AddStudent")
+<table class="table table-bordered mt-3">
+    <tr>
+        <th>@Html.DisplayNameFor(S => S.Id)</th>
+        <th>@Html.DisplayNameFor(S => S.Name)</th>
+        <th>@Html.DisplayNameFor(S => S.Photo)</th>
+        <th>Action</th>
+    </tr>
+    @foreach(var std in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(S => std.Id)</td>
+            <td>@Html.DisplayFor(S => std.Name)</td>
+            @{ 
+                string imgSrc = "";
+                if(std.Photo != null)
+                {
+                    var base64 = Convert.ToBase64String(std.Photo);
+                    imgSrc = String.Format("data:image/jpeg;base64,{0}", base64);
+                }
+            }
+            <td>
+                <img src='@imgSrc' width="40" height="35" alt="No Image" />
+            </td>
+
+
+            <td>
+                @Html.ActionLink("View","DisplayStudent", new {Id = std.Id})
+                @Html.ActionLink("Edit", "Edit", new {Id = std.Id})
+                @Html.ActionLink("Delete", "Delete", new {Id = std.Id}, new {onclick="return confirm('Are you sure of deleting?')"})
+            </td>
+        </tr>
+    }
+</table>
+
